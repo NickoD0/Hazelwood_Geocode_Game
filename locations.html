@@ -12,15 +12,13 @@
 
     body {
       margin: 0 auto;
-      max-width: 700px;
+      max-width: 1100px;
       padding: 0 16px;
       font-family: Arial, sans-serif;
       display: flex;
       flex-direction: column;
       min-height: 100vh;
       box-sizing: border-box;
-      border-left: 1px solid rgba(59, 55, 196, 0.25);
-      border-right: 1px solid rgba(59, 55, 196, 0.25);
     }
 
     /* Hamburger button + dropdown menu (same on every page) */
@@ -144,7 +142,7 @@
       cursor: pointer;
     }
 
-    /* ---------- Bigger screens: switch to side-by-side columns ---------- */
+    /* ---------- Bigger screens: switch to side-by-side columns, stretched out ---------- */
     @media (min-width: 700px) {
       h1 {
         font-size: 32px;
@@ -155,17 +153,24 @@
       .locations-layout {
         flex-direction: row;
         align-items: center;
-        justify-content: center;
+        justify-content: space-between;
         gap: 48px;
       }
+      .locations-list {
+        flex: 1;
+      }
+      .progress-column {
+        flex: 1;
+        align-items: center;
+      }
       .circle {
-        width: 240px;
-        height: 240px;
+        width: 280px;
+        height: 280px;
       }
       .circle-inner {
-        width: 190px;
-        height: 190px;
-        font-size: 48px;
+        width: 220px;
+        height: 220px;
+        font-size: 52px;
       }
     }
   </style>
