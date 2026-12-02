@@ -32,6 +32,7 @@
       padding: 10px;
       background-color: #3b37c4;
       border-radius: 12px;
+      z-index: 10;
     }
 
     #menu.open {
@@ -46,49 +47,128 @@
       text-decoration: none;
     }
 
-    /*Profile content */
-    .profile {
-      max-width: 800px;
-      margin: 0 auto;               
+    /* ---------- Profile card ---------- */
+    .profile-wrap {
+      display: flex;
+      justify-content: center;
       padding: 0 16px 40px;
-      text-align: center;             /* phone: everything stacked and centered */
+    }
+
+    .profile-card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
     }
 
     .avatar {
-      width: 160px;
-      height: 160px;
-      margin: 0 auto 20px;
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
       background-color: #d9d9d9;
-      border-radius: 50%;             /* turns the square into a circle */
-      font-size: 80px;
-      line-height: 160px;             /* centers the icon vertically */
+      border-radius: 50%;
+      font-size: 36px;
+      line-height: 72px;
+      text-align: center;
     }
 
-    .details {
-      color: #3b37c4;
-      font-size: 22px;
+    .identity .name {
+      margin: 0;
+      font-size: 20px;
       font-weight: bold;
+      color: #2b2880;
     }
 
-    .details p {
-      margin: 24px 0;
+    .identity .username {
+      margin: 2px 0 0;
+      font-size: 14px;
+      color: #6b6b6b;
     }
 
-    .details a {
-      color: #3b37c4;
+    .identity .meta {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #9a9a9a;
+    }
+
+    /* Friends / Rewards stat boxes */
+    .stats {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    /*The grey Box around the friend and reward tabs*/
+    .stat-box {
+      display: block;
+      background-color: #f1f3fb;
+      border-radius: 10px;
+      padding: 14px 16px;
       text-decoration: none;
+      color: inherit;
+    }
+
+    /*Sets the name of the tab (friend or reward)*/
+    .stat-box .stat-label {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #5a5a5a;
+    }
+
+    /*Sets the values of the tab*/
+    .stat-box .stat-value {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+      color: #2b2880;
+    }
+
+    .friend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .friend-list .friend-name {
+      font-size: 14px;
+      color: #2b2880;
+    }
+
+    .friend-list .friend-more {
+      font-size: 13px;
+      color: #6b6b6b;
     }
 
     /* ---------- Bigger screens (tablets and computers) ---------- */
     @media (min-width: 700px) {
-      .profile {
-        display: flex;                /* avatar and details side by side */
-        align-items: center;
-        gap: 60px;
-        text-align: left;
+      .profile-card {
+        max-width: 640px;
+        padding: 32px;
       }
-      .details {
-        font-size: 28px;
+      .avatar {
+        width: 96px;
+        height: 96px;
+        font-size: 48px;
+        line-height: 96px;
+      }
+      .identity .name {
+        font-size: 26px;
+      }
+      .stats {
+        flex-direction: row;
+      }
+      .stat-box {
+        flex: 1;
       }
     }
   </style>
@@ -99,26 +179,43 @@
     <button id="menu-button">&#9776;</button>
 
     <div id="menu">
-      <a href="index.html">Home;</a>
-      <a href="qr-scan.html">Scan Code </a>
-      <a href="#">Challenge of the Day </a>
-      <a href="profile-page.html">My Profile </a>
-      <a href="locations.html">My Locations </a>
-      <a href="#">Progress </a>
-      <a href="#">Log Out </a>
+      <a href="index.html">Home</a>
+      <a href="qr-scan.html">Scan code</a>
+      <a href="#">Challenge of the day</a>
+      <a href="profile-page.html">My profile</a>
+      <a href="locations.html">My locations</a>
+      <a href="#">Progress</a>
+      <a href="#">Log out</a>
     </div>
   </div>
 
-  <div class="profile">
-    <div class="avatar">&#128100;</div>
+  <div class="profile-wrap">
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="avatar">&#128100;</div>
+        <div class="identity">
+          <p class="name">John Doe</p>
+          <p class="username">@example_1234</p>
+          <p class="meta">Joined MM/DD/YYYY</p>
+          <p class="meta">Team_Name</p>
+        </div>
+      </div>
 
-    <div class="details">
-      <p>Name: John Doe</p>
-      <p>Username: example_1234</p>
-      <p>Account Started: MM/DD/YYYY</p>
-      <p>Team: Team_Name</p>
-      <p><a href="#">Friends > (My idea: Dropdown of recently added friends, clickable to view full list)</a></p>
-      <p><a href="#">Rewards > (Same Idea as above)</a></p>
+      <div class="stats">
+        <a href="#" class="stat-box">
+          <p class="stat-label">Friends</p>
+          <div class="friend-list">
+            <span class="friend-name">Jane Doe</span>
+            <span class="friend-name">Jack Frost</span>
+            <span class="friend-more">+9 more</span>
+          </div>
+        </a>
+
+        <a href="#" class="stat-box">
+          <p class="stat-label">Rewards</p>
+          <p class="stat-value">14 earned</p>
+        </a>
+      </div>
     </div>
   </div>
 
